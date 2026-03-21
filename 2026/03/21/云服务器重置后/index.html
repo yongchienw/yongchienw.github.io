@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <meta name="author" content="Yongchien">
+
+
+
+
+
+<title>云服务器重置后 | Yongchien&#39;s Blog</title>
+
+
+
+    <link rel="icon" href="/01.ico">
+
+
+
+
+    <!-- stylesheets list from _config.yml -->
+    
+    <link rel="stylesheet" href="/css/style.css">
+    
+
+
+
+    <!-- scripts list from _config.yml -->
+    
+    <script src="/js/script.js"></script>
+    
+    <script src="/js/tocbot.min.js"></script>
+    
+
+
+
+    
+    
+        
+    
+
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+<body>
+    <script>
+        // this function is used to check current theme before page loaded.
+        (() => {
+            const pagebody = document.getElementsByTagName('body')[0]
+
+            function setTheme(status) {
+
+                if (status === 'dark') {
+                    window.sessionStorage.theme = 'dark'
+                    pagebody.classList.add('dark-theme');
+
+                } else if (status === 'light') {
+                    window.sessionStorage.theme = 'light'
+                    pagebody.classList.remove('dark-theme');
+                }
+            };
+
+            setTheme(window.sessionStorage.theme)
+        })();
+    </script>
+
+    <div class="wrapper">
+        <header>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-header header-logo"><a href="/">Yongchien&#39;s Blog</a></div>
+            <div class="menu navbar-right">
+                
+                <a class="menu-item" href="/archives">Posts</a>
+                
+                <a class="menu-item" href="/category">Categories</a>
+                
+                <a class="menu-item" href="/tag">Tags</a>
+                
+                <a class="menu-item" href="/about">About</a>
+                
+                
+                <input id="switch_default" type="checkbox" class="switch_default">
+                <label for="switch_default" class="toggleBtn"></label>
+            </div>
+        </div>
+    </nav>
+
+    
+    <nav class="navbar-mobile" id="nav-mobile">
+        <div class="container">
+            <div class="navbar-header">
+                <div>
+                    <a href="/">Yongchien&#39;s Blog</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
+                </div>
+                <div class="menu-toggle" onclick="mobileBtn()">
+                    <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M4.5 17.27q-.213 0-.356-.145T4 16.768t.144-.356t.356-.143h15q.213 0 .356.144q.144.144.144.357t-.144.356t-.356.143zm0-4.77q-.213 0-.356-.144T4 11.999t.144-.356t.356-.143h15q.213 0 .356.144t.144.357t-.144.356t-.356.143zm0-4.77q-.213 0-.356-.143Q4 7.443 4 7.23t.144-.356t.356-.143h15q.213 0 .356.144T20 7.23t-.144.356t-.356.144z"/></svg>
+                    <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Material Symbols Light by Google - https://github.com/google/material-design-icons/blob/master/LICENSE --><path fill="currentColor" d="m12 12.708l-5.246 5.246q-.14.14-.344.15t-.364-.15t-.16-.354t.16-.354L11.292 12L6.046 6.754q-.14-.14-.15-.344t.15-.364t.354-.16t.354.16L12 11.292l5.246-5.246q.14-.14.345-.15q.203-.01.363.15t.16.354t-.16.354L12.708 12l5.246 5.246q.14.14.15.345q.01.203-.15.363t-.354.16t-.354-.16z"/></svg>
+                </div>
+            </div>
+            <div class="menu" id="mobile-menu">
+                
+                <a class="menu-item" href="/archives">Posts</a>
+                
+                <a class="menu-item" href="/category">Categories</a>
+                
+                <a class="menu-item" href="/tag">Tags</a>
+                
+                <a class="menu-item" href="/about">About</a>
+                
+            </div>
+        </div>
+    </nav>
+
+</header>
+<script>
+    var mobileBtn = function f() {
+        var toggleMenu = document.getElementsByClassName("menu-toggle")[0];
+        var mobileMenu = document.getElementById("mobile-menu");
+        if (toggleMenu.classList.contains("active")) {
+            toggleMenu.classList.remove("active")
+            mobileMenu.classList.remove("active")
+        } else {
+            toggleMenu.classList.add("active")
+            mobileMenu.classList.add("active")
+        }
+    }
+</script>
+            <div class="main">
+                <div class="container">
+    
+    
+        <div class="post-toc">
+    <div class="tocbot-list">
+    </div>
+    <div class="tocbot-list-menu">
+        <a class="tocbot-toc-expand" onclick="expand_toc()">Expand all</a>
+        <a onclick="go_top()">Back to top</a>
+        <a onclick="go_bottom()">Go to bottom</a>
+    </div>
+</div>
+
+<script>
+    var tocbot_timer;
+    var DEPTH_MAX = 6; // 为 6 时展开所有
+    var tocbot_default_config = {
+        tocSelector: '.tocbot-list',
+        contentSelector: '.post-content',
+        headingSelector: 'h1, h2, h3, h4, h5',
+        orderedList: false,
+        scrollSmooth: true,
+        onClick: extend_click,
+    };
+
+    function extend_click() {
+        clearTimeout(tocbot_timer);
+        tocbot_timer = setTimeout(function() {
+            tocbot.refresh(obj_merge(tocbot_default_config, {
+                hasInnerContainers: true
+            }));
+        }, 420); // 这个值是由 tocbot 源码里定义的 scrollSmoothDuration 得来的
+    }
+
+    document.ready(function() {
+        tocbot.init(obj_merge(tocbot_default_config, {
+            collapseDepth: 1
+        }));
+    });
+
+    function expand_toc() {
+        var b = document.querySelector('.tocbot-toc-expand');
+        var expanded = b.getAttribute('data-expanded');
+        expanded ? b.removeAttribute('data-expanded') : b.setAttribute('data-expanded', true);
+        tocbot.refresh(obj_merge(tocbot_default_config, {
+            collapseDepth: expanded ? 1 : DEPTH_MAX
+        }));
+        b.innerText = expanded ? 'Expand all' : 'Collapse all';
+    }
+
+    function go_top() {
+        window.scrollTo(0, 0);
+    }
+
+    function go_bottom() {
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    function obj_merge(target, source) {
+        for (var item in source) {
+            if (source.hasOwnProperty(item)) {
+                target[item] = source[item];
+            }
+        }
+        return target;
+    }
+</script>
+    
+
+    
+    <article class="post-wrap">
+        <header class="post-header">
+            <h1 class="post-title">云服务器重置后</h1>
+            
+                <div class="post-meta">
+                    
+                        Author: <a itemprop="author" rel="author" href="/">Yongchien</a>
+                    
+
+                    
+                        <span class="post-time">
+                        Date: <a href="#">March 21, 2026&nbsp;&nbsp;21:00:26</a>
+                        </span>
+                    
+                    
+                        <span class="post-category">
+                    Category:
+                            
+                                <a href="/categories/Docs/">Docs</a>
+                            
+                        </span>
+                    
+                </div>
+            
+        </header>
+
+        <div class="post-content">
+            <p>记录阿里云系统重置后操作的几个步骤。</p>
+<h1 id="一、新建一个sudo用户"><a href="#一、新建一个sudo用户" class="headerlink" title="一、新建一个sudo用户"></a>一、新建一个sudo用户</h1><ol>
+<li>新建一个用户</li>
+</ol>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> adduser newuser</span><br></pre></td></tr></table></figure>
+
+<p>根据提示操作,输入并确认新用户的密码，以及其余信息（全名、房间号等可选项，可以直接按回车跳过）。</p>
+<p>这个过程会同时创建一个同名的用户组和家目录 <code>/home/newuser</code> 。</p>
+<ol start="2">
+<li>将新用户添加到 <code>sudo</code> 组</li>
+</ol>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> usermod -aG <span class="built_in">sudo</span> newuser</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p><code>-aG</code> 选项表示将用户追加，<code>-a</code> 到指定的组 <code>-G</code> 中，这里是 <code>sudo</code> 组</p>
+</blockquote>
+<ol start="3">
+<li>验证新用户和 <code>sudo</code> 权限</li>
+</ol>
+<p>首先切换到新用户：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 完全登录（Login shell）</span></span><br><span class="line">su - newuser</span><br><span class="line"></span><br><span class="line"><span class="comment"># 部分切换（Non-login shell）</span></span><br><span class="line"><span class="comment"># su newuser</span></span><br></pre></td></tr></table></figure>
+
+<p>输入密码后进入了 <code>newuser</code> 会话环境，接下来测试权限是否生效：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> <span class="built_in">whoami</span></span><br></pre></td></tr></table></figure>
+
+<p>若返回 <code>root</code> ，则 <code>sudo</code> 权限配置成功。</p>
+<h1 id="二、禁用root登录ssh"><a href="#二、禁用root登录ssh" class="headerlink" title="二、禁用root登录ssh"></a>二、禁用root登录ssh</h1><ol>
+<li>编辑 SSH 服务器配置文件</li>
+</ol>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> nano /etc/ssh/sshd_config</span><br></pre></td></tr></table></figure>
+
+<p>找到关于root登录的配置行，将“yes”改为“no”：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">#PermitRootLogin yes</span></span><br><span class="line">PermitRootLogin no</span><br></pre></td></tr></table></figure>
+<ol start="2">
+<li>保存文件并重启 SSH 服务</li>
+</ol>
+<p>重启 SSH 服务：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> systemctl restart ssh</span><br></pre></td></tr></table></figure>
+
+<p>保持当前的 root SSH 会话窗口打开， 打开一个新的终端窗口，尝试用新的用户登录来测试配置是否正确。</p>
+<p><strong>千万不要在重启 SSH 服务后立即关闭当前的 root 会话。</strong></p>
+<p>测试普通用户登录：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ssh admin@your_server_ip</span><br></pre></td></tr></table></figure>
+
+<p>应该可以成功登录（如未成功，检查阿里云控制台端口配置）。</p>
+<p>测试 root 登录（应该失败）：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ssh root@your_server_ip</span><br></pre></td></tr></table></figure>
+
+<h1 id="三、配置防火墙"><a href="#三、配置防火墙" class="headerlink" title="三、配置防火墙"></a>三、配置防火墙</h1><ol>
+<li>检查 UFW 状态<br>首先，检查防火墙当前是否处于运行状态。</li>
+</ol>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> ufw status</span><br></pre></td></tr></table></figure>
+
+<p>输出通常有两种情况：</p>
+<ul>
+<li><strong>不活跃 (Status: inactive)</strong>：表示防火墙已安装但未启用。</li>
+<li><strong>激活 (Status: active)</strong>：表示防火墙已启用，并会显示当前生效的规则。</li>
+</ul>
+<p>如果系统提示 <code>Command &#39;ufw&#39; not found</code> ，你需要先安装它：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt update &amp;&amp; <span class="built_in">sudo</span> apt install ufw</span><br></pre></td></tr></table></figure>
+
+<ol start="2">
+<li>设置默认策略（非常重要）</li>
+</ol>
+<p>在启用防火墙之前，先设置默认策略。这是一个安全规范：默认拒绝所有传入连接，允许所有传出连接。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 拒绝所有传入连接 (Deny all incoming traffic)</span></span><br><span class="line"><span class="built_in">sudo</span> ufw default deny incoming</span><br><span class="line"></span><br><span class="line"><span class="comment"># 允许所有传出连接 (Allow all outgoing traffic)</span></span><br><span class="line"><span class="comment"># 先不默认允许所有传出吧</span></span><br><span class="line"><span class="comment"># sudo ufw default allow outgoing</span></span><br></pre></td></tr></table></figure>
+
+<p>这条命令意味着，除非明确允许某个端口，否则所有来自外部的连接尝试都会被拒绝。</p>
+<ol start="3">
+<li>允许必要的服务（否则可能被锁在外面！）</li>
+</ol>
+<p>在默认拒绝所有传入连接后，必须根据服务器运行的服务，手动放行所需的端口。</p>
+<ul>
+<li>必须允许的端口：SSH</li>
+</ul>
+<p>这是最关键的一步！ 如果启用了防火墙但没有放行 SSH 端口（默认为 22），将无法远程连接服务器。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 如果你使用默认的 SSH 端口 22</span></span><br><span class="line"><span class="built_in">sudo</span> ufw allow ssh</span><br><span class="line"></span><br><span class="line"><span class="comment"># 或者直接指定端口号（效果相同）</span></span><br><span class="line"><span class="built_in">sudo</span> ufw allow 22/tcp</span><br></pre></td></tr></table></figure>
+
+<p><code>ufw allow ssh</code> 中的 <code>ssh</code> 是一个服务名，UFW 通过查看 <code>/etc/services</code> 文件知道它对应端口 <code>22/tcp</code>。</p>
+<p>如果更改过 SSH 端口（例如改为 59283），则必须使用端口号来允许：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> ufw allow 59283/tcp</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>允许其他服务（根据你的需求）</li>
+</ul>
+<p>根据服务器上运行的服务，放行相应的端口。常见服务命令：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 允许 HTTP (Web 服务器，端口 80)</span></span><br><span class="line"><span class="built_in">sudo</span> ufw allow http</span><br><span class="line"><span class="comment"># 或 sudo ufw allow 80/tcp</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 允许 HTTPS (加密的 Web 服务器，端口 443)</span></span><br><span class="line"><span class="built_in">sudo</span> ufw allow https</span><br><span class="line"><span class="comment"># 或 sudo ufw allow 443/tcp</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 允许特定的其他端口，例如一个自定义的应用端口 3000</span></span><br><span class="line"><span class="built_in">sudo</span> ufw allow 3000/tcp</span><br><span class="line"></span><br><span class="line"><span class="comment"># 允许特定范围的端口 (例如 8000-8100)</span></span><br><span class="line"><span class="built_in">sudo</span> ufw allow 8000:8100/tcp</span><br><span class="line"></span><br><span class="line"><span class="comment"># 允许来自特定IP的连接（例如只允许你的办公IP管理服务器）</span></span><br><span class="line"><span class="built_in">sudo</span> ufw allow from 123.45.67.89 to any port 22</span><br></pre></td></tr></table></figure>
+
+<ol start="4">
+<li>启用 UFW 防火墙</li>
+</ol>
+<p>在确认已经至少放行了 SSH 端口之后，就可以正式启用防火墙了。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> ufw <span class="built_in">enable</span></span><br></pre></td></tr></table></figure>
+
+<p>系统会提示你“命令可能会破坏现有的 SSH 连接，是否继续？”。因为你已经允许了 SSH，所以可以放心地输入 y 并回车。</p>
+<ol start="5">
+<li>验证配置</li>
+</ol>
+<p>启用后，再次检查状态以查看完整的规则列表：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看规则列表（更直观）</span></span><br><span class="line"><span class="built_in">sudo</span> ufw status verbose</span><br><span class="line"></span><br><span class="line"><span class="comment"># 删除一条规则（例如第 3 条）</span></span><br><span class="line"><span class="built_in">sudo</span> ufw status numbered</span><br><span class="line"><span class="built_in">sudo</span> ufw delete 3</span><br></pre></td></tr></table></figure>
+
+<ol start="6">
+<li>测试连接（极其重要！）</li>
+</ol>
+<p>不要关闭当前的 SSH 会话！ 打开一个新的终端窗口，尝试重新 SSH 连接到你的服务器。如果连接成功，说明 SSH 规则配置正确。如果新的连接失败，你还可以通过当前的会本来修复问题。</p>
+<p>常用管理命令</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查看带有规则编号的详细状态（用于删除规则）</span></span><br><span class="line"><span class="built_in">sudo</span> ufw status numbered</span><br><span class="line"></span><br><span class="line"><span class="comment"># 拒绝某个端口（例如拒绝 FTP 端口 21）</span></span><br><span class="line"><span class="built_in">sudo</span> ufw deny 21/tcp</span><br><span class="line"></span><br><span class="line"><span class="comment"># 删除一条规则（先通过 `status numbered` 查看编号）</span></span><br><span class="line"><span class="built_in">sudo</span> ufw delete [规则编号]</span><br><span class="line"><span class="comment"># 或者通过规则本身来删除</span></span><br><span class="line"><span class="built_in">sudo</span> ufw delete allow 80/tcp</span><br><span class="line"></span><br><span class="line"><span class="comment"># 禁用 UFW（防火墙仍然存在但停止工作）</span></span><br><span class="line"><span class="built_in">sudo</span> ufw <span class="built_in">disable</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 重置 UFW（清除所有规则并禁用它）</span></span><br><span class="line"><span class="built_in">sudo</span> ufw reset</span><br></pre></td></tr></table></figure>
+
+<h1 id="四、更改-SSH-默认端口"><a href="#四、更改-SSH-默认端口" class="headerlink" title="四、更改 SSH 默认端口"></a>四、更改 SSH 默认端口</h1><ol>
+<li><p>选择一个新的、非常用的端口号（1024~65535）</p>
+</li>
+<li><p>配置防火墙（UFW）（如果启用）</p>
+</li>
+</ol>
+<p>如果服务器启用了 UFW 防火墙（推荐），则必须先允许新的端口。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> ufw allow 59283/tcp</span><br></pre></td></tr></table></figure>
+
+<p>验证新规则是否添加成功：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> ufw status verbose</span><br></pre></td></tr></table></figure>
+
+<p>应该能在输出列表中看到 <code>59283/tcp</code> 被允许（ALLOW）。</p>
+<ol start="3">
+<li>修改 SSH 配置文件</li>
+</ol>
+<p>使用 <code>sudo</code> 权限编辑 SSH 守护进程的配置文件 <code>/etc/ssh/sshd_config</code>。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> nano /etc/ssh/sshd_config</span><br></pre></td></tr></table></figure>
+
+<p>在文件中找到 <code>#Port 22</code> 这一行。它通常被注释掉（以 # 开头），因为 <code>22</code> 是默认端口。取消注释（删除行首的 <code>#</code>），将 <code>22</code> 修改为你选择的新端口号（例如 <code>59283</code>）。（可选但推荐）添加一行新的 Port 22 并注释掉，作为备份配置，便于将来参考。</p>
+<p>修改后的效果应该是：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 这是原来的默认端口，现已注释禁用</span></span><br><span class="line"><span class="comment">#Port 22</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 这是新的活动端口</span></span><br><span class="line">Port 59283</span><br></pre></td></tr></table></figure>
+
+<p>保存并关闭文件。（在 nano 编辑器中，按 Ctrl+X，然后按 Y，再按 Enter）。</p>
+<ol start="4">
+<li>重启 SSH 服务,让新的配置生效。</li>
+</ol>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> systemctl restart ssh</span><br><span class="line"><span class="comment"># 或者在某些旧系统上使用</span></span><br><span class="line"><span class="comment"># sudo service ssh restart</span></span><br></pre></td></tr></table></figure>
+
+<p>关键：保持当前的 SSH 会话窗口打开！不要注销！</p>
+<p>For changes to take effect, run:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">systemctl daemon-reload</span><br><span class="line">systemctl restart ssh.socket</span><br></pre></td></tr></table></figure>
+
+
+<ol start="4">
+<li>测试新端口连接</li>
+</ol>
+<p>打开一个全新的本地终端窗口或另一个 SSH 客户端，尝试使用新端口连接到服务器，使用 <code>-p</code> 参数指定端口：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">ssh username@your_server_ip -p 59283</span><br><span class="line"><span class="comment"># username：你的用户名</span></span><br><span class="line"><span class="comment"># your_server_ip：你的服务器 IP 地址</span></span><br><span class="line"><span class="comment"># 59283：你设置的新端口</span></span><br></pre></td></tr></table></figure>
+
+<p>测试成功标准：新的终端窗口能够通过新端口成功登录。</p>
+<p>一切功能正常。</p>
+<ol start="5">
+<li>禁用旧端口（可选但推荐）</li>
+</ol>
+<p>在确认新端口工作绝对正常后，可以通过防火墙禁用旧的 <code>22</code> 端口，增加安全性。</p>
+<p>使用 UFW：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">bash</span><br><span class="line"><span class="built_in">sudo</span> ufw deny 22/tcp</span><br><span class="line"><span class="comment"># 再次检查状态</span></span><br><span class="line"><span class="built_in">sudo</span> ufw status verbose</span><br></pre></td></tr></table></figure>
+
+<p>应该会看到 <code>22/tcp (v6)</code> 的状态变为 <code>DENY</code>，而新端口仍然是 <code>ALLOW</code>。</p>
+<ol start="6">
+<li>更新 SSH 客户端配置（方便未来使用）</li>
+</ol>
+<p>为了避免每次连接都要输入 <code>-p</code> 参数，可以在本地电脑的 SSH 客户端配置文件中为这个服务器创建一个别名。编辑本地电脑上的 <code>~/.ssh/config</code> 文件（如果不存在就创建一个）：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Host myserver # 一个方便的别名</span><br><span class="line">    HostName your_server_ip # 服务器的真实IP或域名</span><br><span class="line">    User username # 登录用户名</span><br><span class="line">    Port <span class="number">59283</span> # 新的端口号</span><br></pre></td></tr></table></figure>
+
+<p>之后，只需要简单地输入 <code>ssh myserver</code> 就可以连接了。</p>
+
+        </div>
+
+        
+        <section class="post-tags">
+            <div>
+                <span>Tag(s):</span>
+                <span class="tag">
+                    
+                    
+                        <a href="/tags/Cloud/"># Cloud</a>
+                    
+                        <a href="/tags/Reset/"># Reset</a>
+                    
+                        
+                </span>
+            </div>
+            <div>
+                <a href="javascript:window.history.back();">back</a>
+                <span>· </span>
+                <a href="/">home</a>
+            </div>
+        </section>
+        <section class="post-nav">
+            
+                <a class="prev" rel="prev" href="/2026/03/21/%E7%BB%88%E7%AB%AF%E3%80%81git%E7%AD%89%E8%AE%BE%E7%BD%AE%E4%BB%A3%E7%90%86/">终端、git等设置代理</a>
+            
+            
+            <a class="next" rel="next" href="/2026/03/21/%E7%AE%80%E5%8D%95%E8%AE%B0%E5%BD%95Hexo%E9%87%8D%E8%A3%85%E7%9A%84%E7%BB%8F%E5%8E%86/">简单记录Hexo重装的经历</a>
+            
+        </section>
+
+
+    </article>
+</div>
+
+            </div>
+            <footer id="footer" class="footer">
+    <div class="copyright">
+        <span>© Yongchien | Powered by <a href="https://hexo.io" target="_blank">Hexo</a> & <a href="https://github.com/Siricee/hexo-theme-Chic" target="_blank">Chic</a></span>
+    </div>
+</footer>
+
+    </div>
+</body>
+
+</html>

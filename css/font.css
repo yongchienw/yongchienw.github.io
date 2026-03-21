@@ -1,0 +1,12 @@
+@font-face {
+  font-family: 'PingFang SC';
+  src: url("../fonts/PingFangSC.otf") format('opentype');
+  font-weight: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Menlo';
+  src: url("../fonts/Menlo-Regular.ttf") format('truetype');
+  font-weight: normal;
+  font-display: swap;
+}
